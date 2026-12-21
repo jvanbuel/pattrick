@@ -28,10 +28,12 @@ brew install pattrick
 On Linux, you can install Pattrick by executing the following commands:
 
 ```bash
-curl -L https://github.com/jvanbuel/pattrick/releases/latest/download/pattrick-x86_64-unknown-linux-gnu.tar.gz | tar xvz
+curl -L https://github.com/jvanbuel/pattrick/releases/latest/download/pattrick-cli-x86_64-unknown-linux-gnu.tar.gz | tar xvz --strip-components=1
 chmod +x pattrick
 mv pattrick ~/.local/bin/pattrick
 ```
+
+Replace `x86_64` with `aarch64` on ARM machines.
 
 Make sure `~/.local/bin` exists and is on your `PATH`. Installing to a user-owned
 location lets `pattrick update` replace the binary in place without `sudo`.
@@ -71,6 +73,12 @@ pattrick --help
 ## Usage as standalone library
 
 You can also use Pattrick as a standalone library. This is useful if you want to manage PATS programmatically in your own codebase.
+
+```bash
+cargo add pattrick
+```
+
+The CLI lives in the separate `pattrick-cli` crate (`cargo install pattrick-cli`).
 
 ```rust
 use pattrick::{PatTokenManager, PatTokenListRequest, DisplayFilterOption};

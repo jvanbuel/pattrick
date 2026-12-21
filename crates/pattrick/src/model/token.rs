@@ -1,9 +1,8 @@
 use chrono::{DateTime, Utc};
-use pattrick_clap::Scope;
 use serde::{Deserialize, Deserializer, Serialize, de::IntoDeserializer};
 use tabled::Tabled;
 
-use crate::model::scope::ScopeDef;
+use crate::model::scope::{Scope, ScopeDef};
 
 use super::scope::ScopeWrapper;
 
