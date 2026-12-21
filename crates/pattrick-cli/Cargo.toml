@@ -1,6 +1,6 @@
 [package]
 name = "pattrick-cli"
-version = "0.8.0"
+version = "0.8.1"
 description = "Pattrick is a command line tool for managing Personal Access Tokens (PAT) in Azure DevOps."
 readme = "../../README.md"
 edition.workspace = true
