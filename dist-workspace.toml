@@ -19,3 +19,7 @@ hosting = "github"
 tap = "jvanbuel/homebrew-pattrick"
 # Publish jobs to run in CI
 publish-jobs = ["homebrew"]
+
+# GitHub retired the macos-14 runners that dist 0.31 picks for this target
+[dist.github-custom-runners]
+aarch64-apple-darwin = "macos-15"
