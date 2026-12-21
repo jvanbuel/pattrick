@@ -5,7 +5,7 @@ use std::{
 };
 
 use netrc::Netrc;
-use pattrick_clap::Format;
+use crate::cli::Format;
 use tabled::{
     Table,
     settings::{Remove, Style, location::ByColumnName},

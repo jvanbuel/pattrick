@@ -4,10 +4,11 @@ use output::{print_tokens, write_to_dotenv, write_to_netrc};
 use pattrick::{
     DisplayFilterOption, PatTokenDeleteRequest, PatTokenGetRequest, PatTokenListRequest,
 };
-use pattrick_clap as args;
+use cli as args;
 use reqwest::StatusCode;
 use std::error::Error;
 
+mod cli;
 mod output;
 use pattrick::{PatTokenCreateRequest, PatTokenManager, azure::get_ad_token_for_devops};
 
@@ -39,6 +40,8 @@ async fn main() -> Result<(), Box<dyn Error>> {
                 .repo_owner("jvanbuel")
                 .repo_name("pattrick")
                 .bin_name("pattrick")
+                // dist archives hold the binary in a `<package>-<target>/` folder
+                .bin_path_in_archive("pattrick-cli-{{ target }}/{{ bin }}")
                 .show_download_progress(true)
                 .current_version(crate_version!())
                 .build()

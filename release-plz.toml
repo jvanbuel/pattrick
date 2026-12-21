@@ -1,0 +1,29 @@
+[workspace]
+# update dependencies with `cargo update`
+dependencies_update = true
+# only release when a release PR is merged, not on every push to main
+release_always = false
+# disable GitHub releases (dist handles this)
+git_release_enable = false
+# labels for the release PR
+pr_labels = ["release"]
+# disallow updating repositories with uncommitted changes
+allow_dirty = false
+# disallow packaging with uncommitted changes
+publish_allow_dirty = false
+# disable running `cargo-semver-checks`
+semver_check = false
+
+[[package]]
+name = "pattrick"
+# no tag: a tag would trigger dist and create a GitHub release that
+# `pattrick update` could pick up as the latest version
+git_tag_enable = false
+semver_check = true
+
+[[package]]
+name = "pattrick-cli"
+# plain `vX.Y.Z` tags, like before the split. dist builds a release from them
+# and `pattrick update` parses the version from the tag.
+git_tag_enable = true
+git_tag_name = "v{{ version }}"

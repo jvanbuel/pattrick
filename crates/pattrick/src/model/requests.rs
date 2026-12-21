@@ -1,6 +1,6 @@
 use crate::model::token::{PatToken, scopes_from_string, scopes_to_string};
 use chrono::{DateTime, Utc};
-use pattrick_clap::Scope;
+use crate::model::scope::Scope;
 use serde::{Deserialize, Serialize};
 
 /// Response from the Azure DevOps API when listing PAT tokens

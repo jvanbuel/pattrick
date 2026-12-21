@@ -14,7 +14,7 @@ impl PatTokenManager {
     ///
     /// ```rust,no_run
     /// use pattrick::{PatTokenManager, PatTokenCreateRequest};
-    /// use pattrick_clap::Scope;
+    /// use pattrick::Scope;
     /// use pattrick::azure::get_ad_token_for_devops;
     /// use chrono::{Utc, Duration};
     ///

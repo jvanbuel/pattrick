@@ -36,6 +36,7 @@ pub use model::{
         DisplayFilterOption, ListTokenResponse, PatTokenCreateRequest, PatTokenDeleteRequest,
         PatTokenGetRequest, PatTokenListRequest, PatTokenResult,
     },
+    scope::Scope,
     token::PatToken,
 };
 use reqwest::Client;

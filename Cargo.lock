@@ -391,16 +391,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "clap_complete_fig"
-version = "4.5.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d494102c8ff3951810c72baf96910b980fb065ca5d3101243e6a8dc19747c86b"
-dependencies = [
- "clap",
- "clap_complete",
-]
-
-[[package]]
 name = "clap_derive"
 version = "4.6.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1659,15 +1649,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7c87def4c32ab89d880effc9e097653c8da5d6ef28e6b539d313baaacfbafcbe"
 
 [[package]]
-name = "openssl-src"
-version = "300.6.0+3.6.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a8e8cbfd3a4a8c8f089147fd7aaa33cf8c7450c4d09f8f80698a0cf093abeff4"
-dependencies = [
- "cc",
-]
-
-[[package]]
 name = "openssl-sys"
 version = "0.9.118"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1675,7 +1656,6 @@ checksum = "19c413d6ec9ebaf5e1c829d355cb3e9f783778d700f135be0921d52fce3c60ae"
 dependencies = [
  "cc",
  "libc",
- "openssl-src",
  "pkg-config",
  "vcpkg",
 ]
@@ -1685,12 +1665,6 @@ name = "option-ext"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "04744f49eae99ab78e0d5c0b603ab218f515ea8cfe5a456d7629ad883a3b6e7d"
-
-[[package]]
-name = "owo-colors"
-version = "4.4.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "87951d615e539b79093477ecd12fd25e8870d41a7f842dfb76bbda747f971117"
 
 [[package]]
 name = "papergrid"
@@ -1718,37 +1692,35 @@ dependencies = [
  "async-recursion",
  "azure_core",
  "azure_identity",
- "base64 0.23.1",
  "chrono",
  "clap",
- "clap_complete",
- "clap_complete_fig",
- "dirs",
- "env_logger",
  "log",
- "netrc",
- "openssl",
- "owo-colors",
- "pattrick-clap",
- "petname",
  "reqwest",
- "self_update",
  "serde",
  "serde_json",
  "strum_macros",
  "tabled",
- "tokio",
  "tokio-test",
- "url",
 ]
 
 [[package]]
-name = "pattrick-clap"
-version = "0.3.8"
+name = "pattrick-cli"
+version = "0.8.0"
 dependencies = [
+ "chrono",
  "clap",
  "clap-verbosity-flag",
- "strum_macros",
+ "dirs",
+ "env_logger",
+ "log",
+ "netrc",
+ "pattrick",
+ "petname",
+ "reqwest",
+ "self_update",
+ "serde_json",
+ "tabled",
+ "tokio",
 ]
 
 [[package]]
