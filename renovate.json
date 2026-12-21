@@ -1,16 +1,28 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"],
-  "schedule": ["before 7am on Monday"],
+  "extends": [
+    "config:recommended"
+  ],
+  "schedule": [
+    "before 7am on Monday"
+  ],
   "lockFileMaintenance": {
     "enabled": true,
     "automerge": true
   },
   "packageRules": [
     {
-      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
       "automerge": true
     }
   ],
-  "platformAutomerge": false
+  "platformAutomerge": false,
+  "ignorePaths": [
+    ".github/workflows/release.yml"
+  ]
 }
