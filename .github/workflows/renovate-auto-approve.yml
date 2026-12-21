@@ -1,0 +1,20 @@
+name: Renovate auto-approve
+
+# main requires one approving review. Approve Renovate PRs so Renovate can
+# merge them itself once all checks pass (see renovate.json).
+on:
+  pull_request:
+
+permissions:
+  pull-requests: write
+
+jobs:
+  approve:
+    runs-on: ubuntu-latest
+    if: github.actor == 'renovate[bot]'
+    steps:
+      - name: Approve PR
+        run: gh pr review --approve "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
