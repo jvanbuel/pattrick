@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.1](https://github.com/jvanbuel/pattrick/compare/v0.8.0...v0.8.1) - 2026-12-21
+
+### Other
+
+- keep Renovate out of release.yml, update self_update to 1.4
+
 ## [0.8.0](https://github.com/jvanbuel/pattrick/releases/tag/v0.8.0) - 2026-12-21
 
 ### Fixed
