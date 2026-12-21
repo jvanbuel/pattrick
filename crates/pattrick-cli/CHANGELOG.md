@@ -1,0 +1,31 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.8.0](https://github.com/jvanbuel/pattrick/releases/tag/v0.8.0) - 2026-12-21
+
+### Fixed
+
+- skip Azure auth for pattrick update
+- breaking tests
+
+### Other
+
+- [**breaking**] split into pattrick lib and pattrick-cli crates, release with release-plz and dist
+- replace PNG logo with SVG
+- Enhance README with organization detection details
+- Update README.md
+- add pattrick logo
+- add CI
+- Add rust-specific badges to README
+- Add build pipeline status badge to README.md
+- activate tar feature flags self_update
+- Update README.md
+- Add Linux installation instructions
+- use chrono for timestamp
+- add clap config
