@@ -23,9 +23,9 @@ chrono = "0.4.45"
 petname = "^3.0"
 netrc = "0.4.1"
 dirs = "7.0.0"
-self_update = { version = "0.44.0", features = [
+self_update = { version = "1.4.0", features = [
   "archive-tar",
-  "compression-flate2",
+  "compression-tar-gz",
 ] }
 log = "0.4.32"
 serde_json = "1.0.150"
