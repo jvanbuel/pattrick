@@ -5,7 +5,6 @@ description = "Pattrick is a command line tool for managing Personal Access Toke
 readme = "../../README.md"
 edition.workspace = true
 repository.workspace = true
-homepage.workspace = true
 license.workspace = true
 
 [[bin]]
