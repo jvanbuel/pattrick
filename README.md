@@ -18,14 +18,20 @@ PATs without having to go to the web interface.
 
 ## Installation
 
-On MacOs, you can install Pattrick with [Homebrew](https://brew.sh/):
+On MacOs and Linux, you can install Pattrick from [PyPI](https://pypi.org/project/pattrick/) with [uv](https://docs.astral.sh/uv/) (or `pipx`):
+
+```bash
+uv tool install pattrick
+```
+
+On MacOs, you can also install Pattrick with [Homebrew](https://brew.sh/):
 
 ```bash
 brew tap jvanbuel/pattrick
 brew install pattrick
 ```
 
-On Linux, you can install Pattrick by executing the following commands:
+On Linux, you can also install Pattrick by executing the following commands:
 
 ```bash
 curl -L https://github.com/jvanbuel/pattrick/releases/latest/download/pattrick-cli-x86_64-unknown-linux-gnu.tar.gz | tar xvz --strip-components=1
