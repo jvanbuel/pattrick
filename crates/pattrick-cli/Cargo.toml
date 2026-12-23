@@ -11,6 +11,10 @@ license.workspace = true
 name = "pattrick"
 path = "src/main.rs"
 
+[features]
+# Set by maturin for PyPI builds. `pattrick update` then leaves updating to uv or pip.
+pypi = []
+
 [dependencies]
 pattrick = { version = "0.8.1", path = "../pattrick", features = ["clap"] }
 clap = { version = "4.6.1", features = ["derive", "cargo"] }

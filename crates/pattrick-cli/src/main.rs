@@ -34,6 +34,13 @@ async fn main() -> Result<(), Box<dyn Error>> {
             );
             return Ok(());
         }
+        // Only PyPI builds enable this feature, see pyproject.toml.
+        if cfg!(feature = "pypi") {
+            println!(
+                "pattrick was installed from PyPI. Run `uv tool upgrade pattrick` (or the pipx or pip equivalent) to update it."
+            );
+            return Ok(());
+        }
 
         log::info!("Checking for updates...");
         let current_version = crate_version!();
