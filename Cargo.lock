@@ -1457,7 +1457,7 @@ checksum = "f38d5652c16fde515bb1ecef450ab0f6a219d619a7274976324d5e377f7dceba"
 
 [[package]]
 name = "pattrick"
-version = "0.8.1"
+version = "0.8.2"
 dependencies = [
  "async-recursion",
  "azure_core",
@@ -1475,7 +1475,7 @@ dependencies = [
 
 [[package]]
 name = "pattrick-cli"
-version = "0.8.4"
+version = "0.8.5"
 dependencies = [
  "chrono",
  "clap",
