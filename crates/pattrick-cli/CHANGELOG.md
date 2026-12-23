@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.4](https://github.com/jvanbuel/pattrick/compare/v0.8.3...v0.8.4) - 2026-12-23
+
+### Other
+
+- drop homepage, it duplicates repository
+
 ## [0.8.3](https://github.com/jvanbuel/pattrick/compare/v0.8.2...v0.8.3) - 2026-12-23
 
 ### Fixed
