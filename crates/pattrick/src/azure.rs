@@ -58,11 +58,20 @@ pub async fn get_ad_token_for_devops(tries: i8) -> Result<AzureADToken, Box<dyn 
         Ok(token_response) => Ok(AzureADToken(token_response.token.secret().to_string())),
         Err(e) => {
             if tries > 0 {
-                println!("🔐 No credential available. Trying to log in with az cli...");
-                Command::new("az")
-                    .args(vec!["login"])
-                    .output()
-                    .expect("Login failed.");
+                eprintln!("🔐 No credential available. Trying to log in with az cli...");
+                // Let az talk to the user: without a browser (SSH, remote IDEs) it falls back
+                // to a device code it prints on stderr. Its stdout (account JSON) goes to
+                // stderr too, so it does not mix with pattrick's own output.
+                let status = Command::new("az")
+                    .arg("login")
+                    .stdout(std::io::stderr())
+                    .status()
+                    .map_err(|e| {
+                        format!("could not run `az login` (is the Azure CLI installed?): {e}")
+                    })?;
+                if !status.success() {
+                    return Err(format!("`az login` failed ({status})").into());
+                }
                 get_ad_token_for_devops(tries - 1).await
             } else {
                 Err::<AzureADToken, Box<dyn Error>>(Box::new(e))
