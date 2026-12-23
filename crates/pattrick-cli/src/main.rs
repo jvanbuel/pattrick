@@ -1,10 +1,10 @@
 use chrono::{Duration, Utc};
 use clap::{Parser, crate_version};
+use cli as args;
 use output::{print_tokens, write_to_dotenv, write_to_netrc};
 use pattrick::{
     DisplayFilterOption, PatTokenDeleteRequest, PatTokenGetRequest, PatTokenListRequest,
 };
-use cli as args;
 use reqwest::StatusCode;
 use std::error::Error;
 
@@ -26,6 +26,15 @@ async fn main() -> Result<(), Box<dyn Error>> {
     }
 
     if matches!(cli.command, Some(args::Commands::Update)) {
+        // Resolve symlinks: Homebrew and many manual installs link to the real binary.
+        let exe = std::env::current_exe()?.canonicalize()?;
+        if exe.components().any(|c| c.as_os_str() == "Cellar") {
+            println!(
+                "pattrick was installed with Homebrew. Run `brew upgrade pattrick` to update it."
+            );
+            return Ok(());
+        }
+
         log::info!("Checking for updates...");
         let current_version = crate_version!();
         let latest_version = pattrick::get_latest_version().await?;
@@ -35,7 +44,12 @@ async fn main() -> Result<(), Box<dyn Error>> {
         }
 
         log::info!("Found new version: {latest_version}. Updating...");
-        let status = tokio::task::spawn_blocking(|| {
+        // self_replace (used by self_update) resolves a relative symlink against the
+        // working directory, which breaks Homebrew-style links. Download next to the
+        // real binary instead and rename it over the binary ourselves.
+        let staged = exe.with_file_name(format!(".pattrick.update.{}", std::process::id()));
+        let target = staged.clone();
+        let status = tokio::task::spawn_blocking(move || {
             self_update::backends::github::Update::configure()
                 .repo_owner("jvanbuel")
                 .repo_name("pattrick")
@@ -44,13 +58,16 @@ async fn main() -> Result<(), Box<dyn Error>> {
                 .bin_path_in_archive("pattrick-cli-{{ target }}/{{ bin }}")
                 .show_download_progress(true)
                 .current_version(crate_version!())
-                .build()
-                .unwrap()
+                .bin_install_path(&target)
+                .build()?
                 .update()
         })
-        .await?;
+        .await??;
+        if matches!(status, self_update::VersionStatus::Updated(_)) {
+            std::fs::rename(&staged, &exe)?;
+        }
 
-        println!("Status of update: {status:?}");
+        println!("Updated pattrick to v{}", status.version());
         return Ok(());
     }
 
