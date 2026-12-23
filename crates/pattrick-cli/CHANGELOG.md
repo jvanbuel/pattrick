@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.3](https://github.com/jvanbuel/pattrick/compare/v0.8.2...v0.8.3) - 2026-12-23
+
+### Fixed
+
+- *(cli)* make `pattrick update` work for symlinked and Homebrew installs
+
 ## [0.8.2](https://github.com/jvanbuel/pattrick/compare/v0.8.1...v0.8.2) - 2026-12-22
 
 ### Other
