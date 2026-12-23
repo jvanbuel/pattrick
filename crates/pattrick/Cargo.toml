@@ -5,7 +5,6 @@ description = "Library for managing Personal Access Tokens (PAT) in Azure DevOps
 readme = "../../README.md"
 edition.workspace = true
 repository.workspace = true
-homepage.workspace = true
 license.workspace = true
 
 [features]
