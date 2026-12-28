@@ -21,7 +21,6 @@
       "automerge": true
     }
   ],
-  "platformAutomerge": false,
   "ignorePaths": [
     ".github/workflows/release.yml"
   ]
