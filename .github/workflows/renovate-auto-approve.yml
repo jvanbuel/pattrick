@@ -1,7 +1,7 @@
 name: Renovate auto-approve
 
-# main requires one approving review. Approve Renovate PRs so Renovate can
-# merge them itself once all checks pass (see renovate.json).
+# main requires one approving review. Approve Renovate PRs so GitHub can
+# auto-merge them once the required checks pass (see renovate.json).
 on:
   pull_request:
 
